@@ -20,9 +20,19 @@ Run the docker compose like this to start `postgre9_1`:
 `docker-compose up -d postgre9_1`
 
 ## Setting up WAL Archiving
+PostgreSQL stores all modifications in form of Write-Ahead Logs (WAL). These files can be used for replication, but they can also be used for PITR. First of all, we need to setup WAL archiving. Open `postgresql.conf ` with a text editor and put this lines:
+```
+archive_mode = on
+wal_level = replica
+max_wal_senders = 10
+```
+* **archive_mode** signifies whether we want to enable the WAL archiving.
+* **wal_level** accepts the following values: Minimal, Replica, Logical.
+* **max_wal_senders** max number of walsender processes.
 
-
-
-
+Save and exit the file. Now open `pg_hba.conf` with a text editor and put this line:
+```
+host    replication     postgres    172.21.0.1/32    trust     # 172.21.0.1 is docker network gateway
+```
 
    
