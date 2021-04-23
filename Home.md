@@ -1,0 +1,28 @@
+# Point In Time Recovery (PITR) in PostgreSQL 9.6
+This document describes how to do point in time recovery with PostgreSQL 9.6 : PITR. Point in time recovery (PITR) simply means restoring data to certain point in time.
+
+First let's assume what could go wrong and make us to perform a PITR on production environment:
+
+1. Someone has accidentally dropped or truncated a database,table or records.
+2. A failed deployment has made changes to the database that are difficult to reverse.
+3. You accidentally deleted or modified a lot of data, and as a consequence, you cannot run your applications.
+4. You have a single node database and it crashes, and you need to setup a secondary database ASAP.
+5. and so on ...
+
+In such scenarios, you would immediately look for the latest full backup to recover up to a known point in the past, before the error occurred. But what if your backup is corrupt and not valid? or restoring that full backup causes some data lost ? Imagine you set a set a job to take a full backup every night at 1 AM. The database crashes or some data accidentally deleted at 10 AM. If you process to restore the full backup from 1 AM last night, the changes between 1 Am to 10 AM will be lost. Therefore you need to think about how you can recover all the changes that happened since you took the last full backup.
+
+Now you can understand the problem. Let's setup our environment first. We use a simple `docker-compose.yml` file to start our database:
+
+The `postgre9_1` is our primary database, and `postgre9_2` will be our secondary database that we'll setup after primary database failure.
+
+Run the docker compose like this to start `postgre9_1`:
+
+`docker-compose up -d postgre9_1`
+
+## Setting up WAL Archiving
+
+
+
+
+
+   
