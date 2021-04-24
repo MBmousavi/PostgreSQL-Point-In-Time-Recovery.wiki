@@ -46,11 +46,11 @@ This diagram will be our scenario:
 
 Point 1. Create a demo database and table, then insert some data.
 
-Point 2. Create a Base backup and restore it to secondary database. ( Imagine it's 1 AM full backup )
+Point 2. Create a Base backup and restore it to secondary database. (Imagine it's 1 AM full backup)
 
-Point 3. Insert some new data. ( Imagine it's data changes from 1 AM to 10 AM )
+Point 3. Insert some new data. (Imagine it's data changes from 1 AM to 10 AM)
 
-Point 4. Insert some wrong data. ( It's the point that data has been corrupted or deleted or wrong added. We'll recover to point 3 )
+Point 4. Insert some wrong data. (It's the point that data has been corrupted or deleted or wrong added. We'll recover to point 3)
 
 `PGPASSWORD=admin@123 psql -h 172.21.0.2 -U postgres`
 
