@@ -34,5 +34,6 @@ Save and exit the file. Now open `pg_hba.conf` with a text editor and put this l
 ```
 host    replication     postgres    172.21.0.1/32    trust     # 172.21.0.1 is docker network gateway
 ```
+Now restart the database container to take affects the new configuration. `docker restart postgres9_2`
 
    
