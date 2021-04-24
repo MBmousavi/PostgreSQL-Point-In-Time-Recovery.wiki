@@ -34,6 +34,26 @@ Save and exit the file. Now open `pg_hba.conf` with a text editor and put this l
 ```
 host    replication     postgres    172.21.0.1/32    trust     # 172.21.0.1 is docker network gateway
 ```
-Now restart the database container to take affects the new configuration. `docker restart postgres9_2`
+Now restart the database container to take affects the new configuration. `docker restart postgres9_1`
+
+## Setting up Database
+
+Connect to the PostgreSQL shell to create a sample database and insert some data.
+
+This diagram will be our scenario:
+
+![Screenshot from 2021-04-24 09-51-42](https://user-images.githubusercontent.com/38520491/115948385-55dcd780-a4e3-11eb-935a-db0ae667751f.png)
+
+Point 1. Create a demo database and table, then insert some data.
+
+Point 2. Create a Base backup and restore it to secondary database. ( Imagine it's 1 AM full backup )
+
+Point 3. Insert some new data. ( Imagine it's data changes from 1 AM to 10 AM )
+
+Point 4. Insert some wrong data. ( It's the point that data has been corrupted or deleted or wrong added. We'll recover to point 3 )
+
+`PGPASSWORD=admin@123 psql -h 172.21.0.2 -U postgres`
+
+
 
    
