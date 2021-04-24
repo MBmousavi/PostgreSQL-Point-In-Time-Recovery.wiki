@@ -52,7 +52,30 @@ Point 3. Insert some new data. (Imagine it's data changes from 1 AM to 10 AM)
 
 Point 4. Insert some wrong data. (It's the point that data has been corrupted or deleted or wrong added. We'll recover to point 3)
 
-`PGPASSWORD=admin@123 psql -h 172.21.0.2 -U postgres`
+**Point 1:**
+```
+PGPASSWORD=admin@123 psql -h 172.21.0.2 -U postgres
+
+psql (12.6 (Ubuntu 12.6-0ubuntu0.20.04.1), server 9.6.21)
+Type "help" for help.
+
+postgres=# create database demo;
+CREATE DATABASE
+postgres=# create table tbl1 (col1 int);
+CREATE TABLE
+postgres=# insert into tbl1 (col1) select generate_series(1, 10000000);
+INSERT 0 10000000
+postgres=#
+```
+Alright, now create a base backup:
+
+`GPASSWORD=admin@123 pg_basebackup  -h 172.21.0.2 -U postgres  -D  pgbackup` 
+
+The `pgbackup` is the output directoy. We copy it to the data directory of secondary database. It's `postgre9_2` in `docker-compose.yml`.
+
+`cp -r pgbackup postgre9_2`. It's like restoring backup on secondary database.
+
+**Point 2**
 
 
 
